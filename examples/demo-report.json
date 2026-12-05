@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "status": "FAIL",
+  "exit_code": 1,
+  "dataset": {
+    "paired_rows": 24000,
+    "metadata_columns": [
+      "device",
+      "region",
+      "tier"
+    ],
+    "baseline_sha256": "16697789fcc8f9a0b34a56b4189292759bc84e691518cfa6eacd2ee649ada686",
+    "candidate_sha256": "61b379c1c0ee1a81215cdf87ffc482240b6fa1c31e70298cf61d6f1940a6d0cf"
+  },
+  "method": {
+    "metric": "Brier loss change (candidate minus baseline)",
+    "interval": "two-sided Hoeffding with Bonferroni family correction",
+    "family_alpha": 0.05,
+    "family_size": 6,
+    "per_scope_alpha": 0.008333333333333333,
+    "assumptions": [
+      "independent evaluation rows with a representative sampling design",
+      "scope predicates and thresholds fixed before comparing predictions"
+    ]
+  },
+  "scopes": [
+    {
+      "name": "Overall",
+      "where": {},
+      "coverage": {
+        "rows": 24000,
+        "positives": 11003,
+        "negatives": 12997
+      },
+      "minimums": {
+        "max_increase": 0.02,
+        "min_rows": 500,
+        "min_positives": 150,
+        "min_negatives": 150
+      },
+      "baseline_brier": 0.06417074820804591,
+      "candidate_brier": 0.042123258542212584,
+      "delta_candidate_minus_baseline": -0.022047489665833333,
+      "interval": {
+        "lower": -0.043418495965923634,
+        "upper": -0.0006764833657430351
+      },
+      "status": "PASS",
+      "reason": "Upper bound is within the allowed increase."
+    },
+    {
+      "name": "West",
+      "where": {
+        "region": "west"
+      },
+      "coverage": {
+        "rows": 4784,
+        "positives": 2223,
+        "negatives": 2561
+      },
+      "minimums": {
+        "max_increase": 0.02,
+        "min_rows": 500,
+        "min_positives": 150,
+        "min_negatives": 150
+      },
+      "baseline_brier": 0.06461470459270088,
+      "candidate_brier": 0.1557381273811624,
+      "delta_candidate_minus_baseline": 0.09112342278846154,
+      "interval": {
+        "lower": 0.04325655524852201,
+        "upper": 0.13899029032840107
+      },
+      "status": "FAIL",
+      "reason": "Lower bound exceeds the allowed increase."
+    },
+    {
+      "name": "Mobile",
+      "where": {
+        "device": "mobile"
+      },
+      "coverage": {
+        "rows": 9579,
+        "positives": 4413,
+        "negatives": 5166
+      },
+      "minimums": {
+        "max_increase": 0.02,
+        "min_rows": 500,
+        "min_positives": 150,
+        "min_negatives": 150
+      },
+      "baseline_brier": 0.06402600224024084,
+      "candidate_brier": 0.0845652929616105,
+      "delta_candidate_minus_baseline": 0.020539290721369664,
+      "interval": {
+        "lower": -0.013288256313169228,
+        "upper": 0.05436683775590856
+      },
+      "status": "INCONCLUSIVE",
+      "reason": "Interval straddles the allowed increase."
+    },
+    {
+      "name": "West × Mobile (planted regression)",
+      "where": {
+        "device": "mobile",
+        "region": "west"
+      },
+      "coverage": {
+        "rows": 1944,
+        "positives": 885,
+        "negatives": 1059
+      },
+      "minimums": {
+        "max_increase": 0.02,
+        "min_rows": 500,
+        "min_positives": 150,
+        "min_negatives": 150
+      },
+      "baseline_brier": 0.06474986059922994,
+      "candidate_brier": 0.3627386986136332,
+      "delta_candidate_minus_baseline": 0.2979888380144033,
+      "interval": {
+        "lower": 0.22289877601652192,
+        "upper": 0.37307890001228466
+      },
+      "status": "FAIL",
+      "reason": "Lower bound exceeds the allowed increase."
+    },
+    {
+      "name": "New users",
+      "where": {
+        "tier": "new"
+      },
+      "coverage": {
+        "rows": 2888,
+        "positives": 1330,
+        "negatives": 1558
+      },
+      "minimums": {
+        "max_increase": 0.02,
+        "min_rows": 500,
+        "min_positives": 150,
+        "min_negatives": 150
+      },
+      "baseline_brier": 0.06443877276924827,
+      "candidate_brier": 0.043166785345425555,
+      "delta_candidate_minus_baseline": -0.021271987423822712,
+      "interval": {
+        "lower": -0.08287926230353049,
+        "upper": 0.040335287455885056
+      },
+      "status": "INCONCLUSIVE",
+      "reason": "Interval straddles the allowed increase."
+    },
+    {
+      "name": "Desktop",
+      "where": {
+        "device": "desktop"
+      },
+      "coverage": {
+        "rows": 14421,
+        "positives": 6590,
+        "negatives": 7831
+      },
+      "minimums": {
+        "max_increase": 0.02,
+        "min_rows": 500,
+        "min_positives": 150,
+        "min_negatives": 150
+      },
+      "baseline_brier": 0.06426689421911345,
+      "candidate_brier": 0.013931576432552181,
+      "delta_candidate_minus_baseline": -0.050335317786561265,
+      "interval": {
+        "lower": -0.07790507266147263,
+        "upper": -0.0227655629116499
+      },
+      "status": "PASS",
+      "reason": "Upper bound is within the allowed increase."
+    }
+  ],
+  "slice_overlap": [
+    {
+      "left": "West",
+      "right": "Mobile",
+      "shared_rows": 1944,
+      "jaccard": 0.15653434253965698
+    },
+    {
+      "left": "West",
+      "right": "West × Mobile (planted regression)",
+      "shared_rows": 1944,
+      "jaccard": 0.40635451505016723
+    },
+    {
+      "left": "West",
+      "right": "New users",
+      "shared_rows": 589,
+      "jaccard": 0.08315685444020895
+    },
+    {
+      "left": "West",
+      "right": "Desktop",
+      "shared_rows": 2840,
+      "jaccard": 0.17354109379773908
+    },
+    {
+      "left": "Mobile",
+      "right": "West × Mobile (planted regression)",
+      "shared_rows": 1944,
+      "jaccard": 0.20294393986846226
+    },
+    {
+      "left": "Mobile",
+      "right": "New users",
+      "shared_rows": 1156,
+      "jaccard": 0.10220139687030325
+    },
+    {
+      "left": "Mobile",
+      "right": "Desktop",
+      "shared_rows": 0,
+      "jaccard": 0.0
+    },
+    {
+      "left": "West × Mobile (planted regression)",
+      "right": "New users",
+      "shared_rows": 242,
+      "jaccard": 0.052723311546840956
+    },
+    {
+      "left": "West × Mobile (planted regression)",
+      "right": "Desktop",
+      "shared_rows": 0,
+      "jaccard": 0.0
+    },
+    {
+      "left": "New users",
+      "right": "Desktop",
+      "shared_rows": 1732,
+      "jaccard": 0.11118957437247223
+    }
+  ],
+  "demo": {
+    "synthetic": true,
+    "seed": 23,
+    "rows": 24000
+  }
+}

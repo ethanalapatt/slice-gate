@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SliceGate comparison</title><style>
+:root{color-scheme:light;font:16px system-ui,sans-serif;color:#142135;background:#f1f4f9}
+*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:0 auto;padding:32px 18px 60px}
+h1{margin:0 0 .4em;font-size:2.6rem;letter-spacing:-.04em}
+h2{margin-top:0} p{line-height:1.55}
+header{border-bottom:3px solid #245966;padding:20px 0 22px}
+section{background:white;border:1px solid #dce4ed;border-radius:10px;padding:20px;margin-top:18px}
+.badge{font-weight:700;border-radius:5px;padding:.22em .5em;display:inline-block;font-size:.88rem}
+.pass{background:#def4e8;color:#125e40}.fail{background:#fce6e3;color:#933429}
+.inconclusive{background:#fdf2d8;color:#7a4a00}.muted{color:#47576c}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 9px;vertical-align:top;border-bottom:1px solid #dce4ed}
+thead{background:#e7eef7} tbody tr:hover{background:#f8fafc}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap} small{display:block;margin-top:.35em}
+svg{width:100%;min-width:630px;height:auto} svg text{font-size:13px;fill:#263a55}
+code{font-size:.82rem;overflow-wrap:anywhere}
+</style></head>
+<body><main>
+<header><p class="muted">PAIRED CLASSIFIER EVALUATION</p><h1>SliceGate</h1>
+<p><span class="badge fail">FAIL</span> &nbsp; 24,000 matched rows · 6 evaluated scopes · 95.0% family confidence</p></header>
+<section><h2>Release decisions</h2><p>Positive Brier changes are worse. Passing requires the upper bound to be within the allowed increase; a regression requires the lower bound to exceed it. Below-minimum coverage or an interval that crosses the limit is inconclusive.</p>
+<div class="scroll"><table><thead><tr><th>Scope</th><th>Support</th><th>Baseline Brier</th><th>Candidate Brier</th><th>Change</th><th>Simultaneous interval</th><th>Gate</th></tr></thead>
+<tbody><tr><th scope='row'>Overall<small>all pairs</small></th><td class='num'>24,000<small>11,003 pos / 12,997 neg</small></td><td class='num'>+0.06417</td><td class='num'>+0.04212</td><td class='num'>-0.02205</td><td class='num'>-0.04342 to -0.00068<small>limit +0.02000</small></td><td><span class="badge pass">PASS</span><small>Upper bound is within the allowed increase.</small></td></tr><tr><th scope='row'>West<small>region=west</small></th><td class='num'>4,784<small>2,223 pos / 2,561 neg</small></td><td class='num'>+0.06461</td><td class='num'>+0.15574</td><td class='num'>+0.09112</td><td class='num'>+0.04326 to +0.13899<small>limit +0.02000</small></td><td><span class="badge fail">FAIL</span><small>Lower bound exceeds the allowed increase.</small></td></tr><tr><th scope='row'>Mobile<small>device=mobile</small></th><td class='num'>9,579<small>4,413 pos / 5,166 neg</small></td><td class='num'>+0.06403</td><td class='num'>+0.08457</td><td class='num'>+0.02054</td><td class='num'>-0.01329 to +0.05437<small>limit +0.02000</small></td><td><span class="badge inconclusive">INCONCLUSIVE</span><small>Interval straddles the allowed increase.</small></td></tr><tr><th scope='row'>West × Mobile (planted regression)<small>device=mobile, region=west</small></th><td class='num'>1,944<small>885 pos / 1,059 neg</small></td><td class='num'>+0.06475</td><td class='num'>+0.36274</td><td class='num'>+0.29799</td><td class='num'>+0.22290 to +0.37308<small>limit +0.02000</small></td><td><span class="badge fail">FAIL</span><small>Lower bound exceeds the allowed increase.</small></td></tr><tr><th scope='row'>New users<small>tier=new</small></th><td class='num'>2,888<small>1,330 pos / 1,558 neg</small></td><td class='num'>+0.06444</td><td class='num'>+0.04317</td><td class='num'>-0.02127</td><td class='num'>-0.08288 to +0.04034<small>limit +0.02000</small></td><td><span class="badge inconclusive">INCONCLUSIVE</span><small>Interval straddles the allowed increase.</small></td></tr><tr><th scope='row'>Desktop<small>device=desktop</small></th><td class='num'>14,421<small>6,590 pos / 7,831 neg</small></td><td class='num'>+0.06427</td><td class='num'>+0.01393</td><td class='num'>-0.05034</td><td class='num'>-0.07791 to -0.02277<small>limit +0.02000</small></td><td><span class="badge pass">PASS</span><small>Upper bound is within the allowed increase.</small></td></tr></tbody></table></div></section>
+<section><h2>Where did the change land?</h2><p class="muted">Dots are paired Brier changes; lines are intervals; vertical ticks are scope limits. The dashed line is no change.</p>
+<div class="scroll"><svg viewBox="0 0 880 269" role="img" aria-labelledby="plot-title">
+<title id="plot-title">Point estimates and simultaneous intervals; numeric values in table.</title>
+<path d="M345.60 8 V237" stroke="#607280" stroke-dasharray="3 3"/>
+<text x="12" y="22">Overall</text>
+<path d="M371.02 8 v20" stroke="#3c5471" stroke-width="2"/>
+<path d="M290.43 18 H344.75" stroke="#16835b" stroke-width="3"/>
+<circle cx="317.59" cy="18" r="5" fill="#16835b" stroke="white"/>
+<text x="12" y="58">West</text>
+<path d="M371.02 44 v20" stroke="#3c5471" stroke-width="2"/>
+<path d="M400.58 54 H522.24" stroke="#bf433a" stroke-width="3"/>
+<circle cx="461.41" cy="54" r="5" fill="#bf433a" stroke="white"/>
+<text x="12" y="94">Mobile</text>
+<path d="M371.02 80 v20" stroke="#3c5471" stroke-width="2"/>
+<path d="M328.72 90 H414.70" stroke="#a56508" stroke-width="3"/>
+<circle cx="371.71" cy="90" r="5" fill="#a56508" stroke="white"/>
+<text x="12" y="130">West × Mobile (planted r…</text>
+<path d="M371.02 116 v20" stroke="#3c5471" stroke-width="2"/>
+<path d="M628.87 126 H819.72" stroke="#bf433a" stroke-width="3"/>
+<circle cx="724.29" cy="126" r="5" fill="#bf433a" stroke="white"/>
+<text x="12" y="166">New users</text>
+<path d="M371.02 152 v20" stroke="#3c5471" stroke-width="2"/>
+<path d="M240.28 162 H396.86" stroke="#a56508" stroke-width="3"/>
+<circle cx="318.57" cy="162" r="5" fill="#a56508" stroke="white"/>
+<text x="12" y="202">Desktop</text>
+<path d="M371.02 188 v20" stroke="#3c5471" stroke-width="2"/>
+<path d="M246.60 198 H316.67" stroke="#16835b" stroke-width="3"/>
+<circle cx="281.64" cy="198" r="5" fill="#16835b" stroke="white"/>
+<text x="220.00" y="259" text-anchor="middle">-0.099</text>
+<text x="375.00" y="259" text-anchor="middle">+0.023</text>
+<text x="530.00" y="259" text-anchor="middle">+0.145</text>
+<text x="685.00" y="259" text-anchor="middle">+0.267</text>
+<text x="840.00" y="259" text-anchor="middle">+0.389</text>
+</svg></div></section>
+<section><h2>Slice overlap</h2><p class="muted">One example may belong to several slices. These counts do not imply independent evidence.</p><div class='scroll'><table><thead><tr><th>Slice A</th><th>Slice B</th><th>Shared rows</th><th>Jaccard</th></tr></thead><tbody><tr><td>West</td><td>Mobile</td><td>1,944</td><td>15.7%</td></tr><tr><td>West</td><td>West × Mobile (planted regression)</td><td>1,944</td><td>40.6%</td></tr><tr><td>West</td><td>New users</td><td>589</td><td>8.3%</td></tr><tr><td>West</td><td>Desktop</td><td>2,840</td><td>17.4%</td></tr><tr><td>Mobile</td><td>West × Mobile (planted regression)</td><td>1,944</td><td>20.3%</td></tr><tr><td>Mobile</td><td>New users</td><td>1,156</td><td>10.2%</td></tr><tr><td>Mobile</td><td>Desktop</td><td>0</td><td>0.0%</td></tr><tr><td>West × Mobile (planted regression)</td><td>New users</td><td>242</td><td>5.3%</td></tr><tr><td>West × Mobile (planted regression)</td><td>Desktop</td><td>0</td><td>0.0%</td></tr><tr><td>New users</td><td>Desktop</td><td>1,732</td><td>11.1%</td></tr></tbody></table></div></section>
+<section><h2>Reproducibility and limits</h2><p>two-sided Hoeffding with Bonferroni family correction. Scope definitions must be fixed before comparing; independent evaluation rows and representative sampling are assumed. The report contains aggregates, not input IDs.</p>
+<p>Baseline SHA-256: <code>16697789fcc8f9a0b34a56b4189292759bc84e691518cfa6eacd2ee649ada686</code><br>Candidate SHA-256: <code>61b379c1c0ee1a81215cdf87ffc482240b6fa1c31e70298cf61d6f1940a6d0cf</code></p></section>
+</main></body></html>
